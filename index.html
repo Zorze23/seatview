@@ -4,42 +4,61 @@
 <meta name="description" content="An unofficial 3D view-from-my-seat app for the big Toronto, Ottawa and Montreal venues: Scotiabank Arena, BMO Field, Rogers Centre, Canadian Tire Centre, TD Place, Bell Centre, Stade Saputo and Molson Stadium. Pick a venue, tap a section, tap a seat and look around from it. Hockey, soccer, football and concerts, with a simple search by budget and group size.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--ink:#14181c;--dim:#5a636c;--pane:#fffffff5;--line:#14181c24;--go:#1456e0}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff) format('woff');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light;--bg:#fff;--ink:#14181c;--dim:#5a636c;--pane:#fffffff5;--line:#14181c24;--go:#1c4ca8}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow:hidden}
 h1,h2,p{margin:0}h1,h2{font-weight:500;letter-spacing:-.015em}
-button,select,input{font:500 16px "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px}
+button,select,input{font:500 16px Archivo,system-ui,sans-serif;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px}
 button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 :focus-visible{outline:3px solid var(--go);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#home{position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:5;padding:clamp(24px,5vw,64px) max(5vw,18px) 36px}
-#home>*{max-width:1180px;margin-inline:auto}
-#home h1{font-size:clamp(32px,4.6vw,52px);font-weight:600;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
-#home>p{margin-top:8px;font-size:17px;color:var(--dim)}
-#home.ev{padding-top:92px}
-.pic{display:block;width:100%;padding:0;border:0;border-radius:0;text-align:left;background:none}
-.pic img{display:block;width:100%;object-fit:cover;border-radius:14px;background:#eef1f4;transition:filter .25s}
-.pic:hover img{filter:brightness(1.07)}.pic:hover span{color:var(--go)}
-.pic span{display:block;padding:10px 2px 0;font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.25;letter-spacing:-.01em}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:30px!important}.two img{aspect-ratio:16/10}
-.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 18px;margin-top:36px!important}
-.cities h2{font-size:17px;color:var(--dim);margin-bottom:12px;letter-spacing:0}
-.cities img{aspect-ratio:4/3}.cities .pic{margin-bottom:20px}
+#home{position:fixed;inset:0;z-index:5;background:var(--bg);overflow:hidden;display:grid;grid-template-columns:minmax(400px,34vw) minmax(0,1fr);transition:opacity .35s}
+#home.msg{display:block;padding:15vh 8vw}#home.msg h1{font-size:34px;font-weight:700}
+/* the picture side: a slow pass over the venue you have picked */
+.film{position:relative;overflow:hidden;background:#8b9094;grid-column:2;grid-row:1}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.film .new{animation:wipe .7s cubic-bezier(.7,0,.2,1)}
+@keyframes wipe{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+/* the list side */
+.panel{display:flex;flex-direction:column;overflow:auto;background:var(--bg);grid-column:1;grid-row:1;z-index:1;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.sports{display:flex;gap:4px;padding:22px 20px 18px}
+.sports button{background:none;border:0;border-radius:0;padding:0 10px;font-weight:500;font-size:17px;color:var(--dim)}
+.sports button:hover{color:var(--ink)}.sports [aria-pressed=true]{color:var(--ink);font-weight:700;box-shadow:inset 0 -3px var(--go)}
+.row{border-top:1px solid var(--line);transition:background .3s}.row:last-of-type{border-bottom:1px solid var(--line)}
+.row>button{display:block;width:100%;padding:18px 30px 20px;border:0;border-radius:0;background:none;color:inherit;text-align:left}
+.row h2{font-size:clamp(38px,3.5vw,58px);font-weight:700;font-stretch:72%;line-height:.96;letter-spacing:-.012em;text-wrap:balance}
+.row small{display:block;font-size:16px;font-weight:400;color:var(--dim);margin-bottom:5px}
+.row>button:hover h2{color:var(--c)}
+.row.on{background:var(--c);color:#fff;border-color:var(--c)}.row.on small,.row.on>button:hover h2{color:#fff}
+.more{padding:0 30px 26px}
+.more>.go{display:block;width:100%;min-height:54px;border:0;border-radius:4px;background:#fff;color:#14181c;font-weight:700;font-size:18px}.more>.go:hover{background:#eef1f4}
+.dates{margin-top:18px;max-height:min(38vh,330px);overflow:auto;overscroll-behavior:contain}
+.dates button{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:14px;align-items:baseline;width:calc(100% + 20px);margin:0 -10px;padding:10px;background:none;border:0;border-radius:4px;color:#fff;text-align:left;font-weight:500;line-height:1.3}
+.dates button:hover{background:#ffffff24}.dates b,.dates i{font-weight:400;font-style:normal;font-variant-numeric:tabular-nums}
+.dates .all{display:block;width:auto;margin:4px -10px 0;text-decoration:underline;text-underline-offset:4px}
+.row :focus-visible{outline-color:var(--ink);outline-offset:-4px}.row.on :focus-visible{outline-color:#fff}
+.fine{margin-top:auto;padding:26px 30px 22px;font-size:14px;line-height:1.45;color:var(--dim)}
+/* opening: the list slides away and the picture takes the whole screen while the seats are built */
+#home.opening .panel{transform:translateX(-101%)}#home.opening .film{grid-column:1/-1}
+.film p{position:absolute;left:0;right:0;bottom:0;padding:70px 24px 34px;text-align:center;color:#fff;font-size:19px;font-weight:600;background:linear-gradient(#0000,#0009)}
+#home.gone{opacity:0;pointer-events:none}
+@media(max-width:760px){
+ #home{grid-template-columns:minmax(0,1fr);grid-template-rows:29vh minmax(0,1fr)}
+ .film{grid-column:1;grid-row:1}.panel{grid-column:1;grid-row:2}
+ .sports{padding:8px 10px 6px;justify-content:space-between;gap:0;position:sticky;top:0;background:var(--bg);z-index:1}.sports button{font-size:16px}
+ .row>button{padding:10px 20px 12px}.row h2{font-size:34px}.row small{font-size:15px;margin-bottom:3px}.more{padding:0 20px 12px}.more>.go{min-height:50px}.dates{max-height:none;margin-top:10px}.fine{padding:20px}
+ #home.opening .panel{transform:translateY(101%)}#home.opening .film{grid-row:1/-1}
+}
 #buy{background:var(--go);border-color:var(--go)!important;color:#fff!important}#buy:not([hidden])+#photo{margin-top:6px}
-.next{margin-top:28px!important}.next h2{font-size:22px;margin-bottom:10px}
-.next button{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;width:100%;padding:13px 4px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
-.next button:hover span{text-decoration:underline;text-underline-offset:3px}.next b{font-weight:600;color:var(--go)}.next i{font-style:normal;color:var(--dim)}.next .more{display:block;color:var(--ink)}
-@media(max-width:760px){.next button{grid-template-columns:minmax(0,1fr)}}
-#home .fine{font-size:14px;margin-top:26px}
-@media(max-width:760px){.cities{grid-template-columns:minmax(0,1fr);gap:24px}.cities img{aspect-ratio:2/1}.two{gap:22px 14px;margin-top:24px!important}.two img{aspect-ratio:1}}
 </style>
-<main id="home"><h1>Loading Seatview</h1><p>Fetching the 3D library</p></main>
+<main id="home" class="msg"><h1>Loading Seatview</h1></main>
 <style>
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #gl.pick{cursor:pointer}#gl.drag{cursor:grabbing}
@@ -47,18 +66,18 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 #back{position:fixed;left:16px;top:16px;z-index:6}
 #bDay{position:fixed;right:16px;top:16px;z-index:3}
 #head{position:fixed;top:16px;left:108px;right:108px;text-align:center;pointer-events:none;text-shadow:0 1px 10px #000b;color:#fff}
-#head h1{font-size:clamp(20px,3vw,28px);line-height:1.2}#head p{font-size:15px;color:#eef1f3}
+#head h1{font-size:clamp(24px,3vw,34px);font-weight:700;font-stretch:72%;line-height:1.1}#head p{text-wrap:balance;font-size:15px;color:#eef1f3}
 #tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--pane);border:1px solid var(--line);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.35;white-space:nowrap;z-index:3}
 #tip b{font-weight:600;font-size:15px;display:block}
 #dock{position:fixed;left:16px;right:16px;bottom:18px;display:grid;gap:12px;justify-items:center;pointer-events:none}
 #dock>*{pointer-events:auto}
 #hint{pointer-events:none!important;font-size:15px;color:#fff;text-align:center;text-shadow:0 1px 6px #000}
-#best{background:var(--go);border-color:var(--go);color:#fff;font-weight:600;min-height:50px;padding:0 26px}#best:hover{background:#0f48bf}
+#best{background:var(--go);border-color:var(--go);color:#fff;font-weight:600;min-height:50px;padding:0 26px}#best:hover{filter:brightness(1.18)}
 #seat,#fnd{background:var(--pane);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #0004}
 #seat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:start;width:min(520px,100%);padding:16px 18px}
-#seat h2{font-size:21px;line-height:1.25}#seat p,#seat .pr span{font-size:15px;color:var(--dim)}
+#seat h2{font-size:22px;font-weight:700;line-height:1.25}#seat p,#seat .pr span{font-size:15px;color:var(--dim)}
 #seat .pr{text-align:right}#seat .pr b{display:block;font-size:21px;font-weight:500;line-height:1.25}
-#buy,#photo{grid-column:1/-1;color:var(--ink);min-height:44px;margin-top:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500}#buy:hover{background:#0f48bf!important}#photo:hover{border-color:#14181c70}
+#buy,#photo{grid-column:1/-1;color:var(--ink);min-height:44px;margin-top:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500}#buy:hover{filter:brightness(1.18)}#photo:hover{border-color:#14181c70}
 #fnd{width:min(420px,100%);max-height:calc(100vh - 170px);overflow:auto;padding:18px}
 #fnd label{display:block;font-size:14px;color:var(--dim)}#fnd .f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 #fnd input,#fnd select{display:block;width:100%;margin-top:5px;padding:0 12px;background:#f3f5f7}
@@ -86,7 +105,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 <script>
 {
 const $=i=>document.getElementById(i), T=window.THREE;
-const fail=m=>{$('home').hidden=false;$('home').innerHTML='<h1>The 3D view can’t start</h1><p></p>';$('home').lastChild.textContent=m;$('back').hidden=true};
+const fail=m=>{$('home').hidden=false;$('home').className='msg';$('home').innerHTML='<h1>The 3D view can’t start</h1><p></p>';$('home').lastChild.textContent=m;$('back').hidden=true};
 const boot=saved=>{
 if(!T)return fail('The 3D library did not load. Check your connection and reload.');
 let R;try{R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'})}catch(e){return fail('This browser has WebGL turned off.')}
@@ -596,7 +615,7 @@ function all(){const was=mode;calmHits();mode='all';blk=seat=hovSeat=null;paint(
 function open(b){const was=mode;calmHits();blk=b;seat=hovSeat=null;mode='block';paint();ui();go(was==='seat'?12:4)}
 function sit(s,quick,g){const was=mode;calmHits();grp=g&&g.length>1?g:null;blk=s.b;seat=s;mode='seat';hovSeat=null;paint();ui();go(quick?0:was==='all'?14:5,quick?600:1900)}
 function step(dn,dr){const L=seat.b.seats,o=dr?L.filter(s=>s.row===seat.row+dr).sort((a,b)=>Math.hypot(a.x-seat.x,a.z-seat.z)-Math.hypot(b.x-seat.x,b.z-seat.z))[0]:L[L.indexOf(seat)+dn];if(o)sit(o,true)}
-function back(){if(!$('fnd').hidden){$('fnd').hidden=true;return}mode==='seat'?open(seat.b):mode==='block'?all():venues(ev)}
+function back(){if(!$('fnd').hidden){$('fnd').hidden=true;return}mode==='seat'?open(seat.b):mode==='block'?all():(sport=ev,spot=ve,home())}
 
 /* groups of free, neighbouring seats inside the budget; the most central one in each section, best three */
 function search(){const max=+$('fMax').value||0,n=+$('fN').value,f=E.focus,con=ev==='concert',hit=[];
@@ -609,27 +628,34 @@ let found=[];
 function results(){found=search();$('fOut').innerHTML=found.length?found.map((h,i)=>`<button type="button" data-i="${i}"><b>${h.g[0].b.name}</b><b>${money(h.p)}${h.g.length>1?' each':''}</b><span>Row ${lab(h.g[0])}, ${nums(h.g)}. ${Math.round(h.d)} m to ${E.spot}.</span></button>`).join(''):`<p>Nothing at that price. The cheapest seat here is ${money(Math.min(...blocks.map(b=>b.price)))}.</p>`}
 
 /* ---------- screens ---------- */
-const CITY=['Toronto','Ottawa','Montreal'];
-const pic=(f,l,a)=>`<button class="pic" ${a}><img src="img/${f}.jpg" alt=""><span>${l}</span></button>`;
-function show(cls,html,back){$('home').className=cls;$('home').hidden=false;$('back').hidden=!back;$('bDay').hidden=true;$('fnd').hidden=true;tip();$('home').innerHTML=html;$('home').scrollTop=0}
-/* step 1: the sport */
-function home(){mode='home';show('',`<h1>See the view before you buy</h1><p>What are you going to?</p><div class="two">${['hockey','soccer','football','concert'].map(k=>pic(k,EV[k].tab,`data-k="${k}"`)).join('')}</div><p class="fine">Unofficial demo, not affiliated with any venue. The 3D models are approximate, prices are rough averages for each venue in Canadian dollars, and which seats are free is made up.</p>`);hash('home');save()}
+/* the colour each venue brings to the start screen and to the buttons inside it */
+const TINT={scotia:'#1c4ca8',ctc:'#741b2b',bell:'#b3182b',bmo:'#c01f2e',tdplace:'#1d1f22',saputo:'#1a57b8',molson:'#17356f',rogers:'#0b6bb5'};
 /* upcoming events: hockey comes from a daily file (.github/workflows/events.yml), the rest from schedule.json, which is kept by hand. */
 const FEED='https://raw.githubusercontent.com/Zorze23/seatview/data/events.json';let news={events:[]},pick=null,allEv=false;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),two=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
 const safe=u=>{try{const q=new URL(u);return q.protocol==='https:'?q.href:''}catch(e){return''}};
 const when=(e,o)=>new Date(e.date+'T'+(e.time||'12:00')).toLocaleString('en-CA',Object.assign({weekday:'short',month:'short',day:'numeric'},o&&e.time?{hour:'numeric',minute:'2-digit'}:{}));
 const long=d=>new Date(d).toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'});
-const coming=k=>news.events.filter(e=>e.k===k&&EV[k].at.includes(e.v)&&e.date>=today());
-const listing=k=>{const L=coming(k);if(!L.length)return'';const n=allEv?L.length:6;
- return`<div class="next"><h2>Coming up</h2>${L.slice(0,n).map(e=>`<button type="button" data-e="${news.events.indexOf(e)}"><b>${e.postponed?'Postponed':when(e,1)}</b><span>${esc(e.name)}</span><i>${VEN[e.v].name}${e.min?`, from ${money(e.min)}`:''}</i></button>`).join('')}${L.length>n?`<button type="button" class="more" data-more="1">Show all ${L.length}</button>`:''}<p class="fine">${k==='hockey'?`Dates from the NHL, updated ${long(news.updated)}.`:`${k==='concert'?'Only a few big shows are listed. ':''}Dates last checked ${long(news.checked+'T12:00')}.`} Check with the venue before you go.</p></div>`};
-const pull=(u,f)=>fetch(u).then(q=>q.ok?q.json():null).then(d=>{if(!d||!Array.isArray(d.events))return;f(d);news.events=news.events.concat(d.events.filter(e=>VEN[e.v]&&EV[e.k])).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1);if(mode==='event'&&sport&&!$('home').hidden)venues(sport)}).catch(()=>{});
+const coming=(k,v)=>news.events.filter(e=>e.k===k&&e.v===v&&e.date>=today());
+const dates=(k,v)=>{const L=coming(k,v),n=allEv?L.length:innerWidth<761?2:3;return L.length?`<div class="dates">${L.slice(0,n).map(e=>`<button type="button" data-e="${news.events.indexOf(e)}"><b>${when(e).replace(/^\w+\.?,? /,'')}</b><span>${esc(e.name.replace(/^.* vs\. /,''))}</span><i>${e.postponed?'Postponed':clock12(e)}</i></button>`).join('')}${L.length>n?`<button type="button" class="all" data-more="1">All ${L.length} dates</button>`:''}</div>`:''};
+const clock12=e=>e.time?when(e,1).split(', ').pop():'Time to come';
+const pull=(u,f)=>fetch(u).then(q=>q.ok?q.json():null).then(d=>{if(!d||!Array.isArray(d.events))return;f(d);news.events=news.events.concat(d.events.filter(e=>VEN[e.v]&&EV[e.k])).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1);if(mode==='home'&&$('home').className==='')list()}).catch(()=>{});
 pull(FEED,d=>news.updated=d.updated);pull('schedule.json',d=>news.checked=d.checked);
-/* step 2: the city, with its stadiums for that sport under it */
-let sport=null;
-function venues(k){if(k!==sport)allEv=false;pick=null;sport=k;mode='event';show('ev',`<h1>${EV[k].tab}</h1><p>Choose your city and venue.</p><div class="cities">${CITY.map(c=>[c,EV[k].at.filter(v=>VEN[v].city===c)]).filter(([,l])=>l.length).map(([c,l])=>`<section><h2>${c}</h2>${l.map(v=>pic(v+'-'+k,VEN[v].name,`data-v="${v}"`)).join('')}</section>`).join('')}</div>${listing(k)}`,true)}
-function enter(k,v,then){$('home').className='ev';$('home').innerHTML=`<h1>Opening ${VEN[v].name}</h1><p>Building the seats</p>`;$('back').hidden=true;setTimeout(()=>{try{change(k,v);then&&then()}catch(e){console.error(e);fail('Something went wrong while building the venue: '+e.message)}},60)}
-$('home').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.more){allEv=true;const y=$('home').scrollTop;venues(sport);$('home').scrollTop=y}else if(D.e){const e=news.events[+D.e];pick=e;enter(e.k,e.v)}else D.k?venues(D.k):enter(sport,D.v)};
+/* the start screen: pick a sport, then a venue; the picked venue opens in place with its next dates */
+let sport='hockey',spot='scotia';
+const list=()=>{const at=EV[sport].at;$('home').querySelector('.panel').innerHTML=`<nav class="sports" aria-label="Sport">${['hockey','soccer','football','concert'].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sport}">${k==='concert'?'Concerts':EV[k].tab}</button>`).join('')}</nav>${at.map(v=>{const on=v===spot;
+  return`<section class="row${on?' on':''}" style="--c:${TINT[v]}"><button type="button" data-v="${v}"${on?" aria-current=\"true\"":""}><small>${VEN[v].city}</small><h2>${VEN[v].name}</h2></button>${on?`<div class="more"><button type="button" class="go" data-go="1">Choose a seat</button>${dates(sport,v)}</div>`:''}</section>`}).join('')}<p class="fine">Unofficial demo, not affiliated with any venue. Views are approximate, prices are rough averages in Canadian dollars, and free seats are made up.${news.events.length?` ${sport==='hockey'?`Dates from the NHL${news.updated?', updated '+long(news.updated):''}.`:`${sport==='concert'?'Only a few big shows are listed. ':''}Dates checked ${long((news.checked||today())+'T12:00')}.`}`:''}</p>`};
+/* each picture is a short loop filmed inside this app; the still shows until the loop is ready */
+const film=()=>{const f=$('home').querySelector('.film'),id=spot+'-'+sport,old=[...f.children],w=document.createElement('div');if(f.dataset.id===id)return;f.dataset.id=id;w.style.cssText='position:absolute;inset:0';w.innerHTML=`<img src="loops/${id}.jpg" alt="">`;if(old.length)w.className='new';f.append(w);setTimeout(()=>old.forEach(o=>o.remove()),720);
+ if(calm)return;const m=document.createElement('video');Object.assign(m,{muted:true,loop:true,playsInline:true,autoplay:true,src:`loops/${id}.mp4`});m.setAttribute('muted','');m.setAttribute('playsinline','');m.style.opacity=0;m.onplaying=()=>m.style.opacity=1;w.append(m);m.play().catch(()=>{})};
+function choose(k,v){if(k!==sport||v!==spot)allEv=false;sport=k;spot=EV[k].at.includes(v)?v:EV[k].at.find(x=>VEN[x].city===(VEN[v]||{}).city)||EV[k].at[0];document.documentElement.style.setProperty('--go',TINT[spot]);list();film()}
+function home(){mode='home';pick=null;const H=$('home');H.className='';H.hidden=false;H.innerHTML='<div class="film"></div><div class="panel"></div>';['back','bDay','fnd'].forEach(i=>$(i).hidden=true);tip();choose(sport,spot);hash('home');save();
+ (window.requestIdleCallback||setTimeout)(()=>Object.keys(EV).forEach(k=>EV[k].at.forEach(v=>new Image().src=`loops/${v}-${k}.jpg`)))}
+/* open a venue: the picture grows to fill the screen, the seats are built behind it, then it fades */
+function enter(k,v,then){const H=$('home');if(H.className==='opening')return;if(H.hidden||!H.querySelector('.film')){const keep=pick;sport=k;spot=v;home();pick=keep}else choose(k,v);H.className='opening';const m=document.createElement('p');m.textContent='Setting out the seats at '+VEN[v].name;H.querySelector('.film').append(m);
+ setTimeout(()=>{try{change(k,v);then&&then();H.hidden=false;H.className='opening gone';setTimeout(()=>{H.hidden=true;H.innerHTML=''},380)}catch(e){console.error(e);fail('Something went wrong while building the venue: '+e.message)}},calm?60:620)}
+$('home').onclick=e=>{const b=e.target.closest('button');if(!b||$('home').className)return;const D=b.dataset,focus=q=>{const t=$('home').querySelector(q);t&&t.focus({preventScroll:true})};
+ if(D.more){allEv=true;list();focus('.dates button')}else if(D.e){pick=news.events[+D.e];enter(pick.k,pick.v)}else if(D.go)enter(sport,spot);else if(D.k){choose(D.k,spot);focus(`[data-k="${D.k}"]`)}else if(D.v===spot)enter(sport,spot);else{choose(sport,D.v);focus(`[data-v="${D.v}"]`);const o=$('home').querySelector('.row.on'),q=$('home').querySelector('.panel');if(innerWidth<761)q.scrollTo({top:Math.max(0,o.offsetTop+o.offsetHeight-q.offsetTop-q.clientHeight),behavior:calm?'auto':'smooth'})}};
 const hash=h=>{try{if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}catch(e){}};
 const sections=()=>{const grp=(l,f)=>{const a=blocks.filter(f);return a.length?`<optgroup label="${l}">${a.map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</optgroup>`:''};
  $('sel').innerHTML='<option value="">Choose a section</option>'+grp('Floor',b=>b.tier<0)+V.TI.map(t=>grp(t.lv?t.lv[0].toUpperCase()+t.lv.slice(1)+' level':'Level '+t.base,b=>b.tier===t.i)).join('')};
@@ -639,15 +665,15 @@ const learned=()=>{const k=mode==='seat'?'seat':'all';if(!seen[k]){seen[k]=1;try
 function ui(){const S=mode==='seat',A=mode==='all',h=S&&!seen.seat?'Drag to look around. Tap another seat to move there.':A&&!seen.all?'Drag to spin the venue':'';
  $('back').hidden=false;$('vig').classList.toggle('on',S&&!(day&&E.open));$('bDay').hidden=!E.open;$('bDay').textContent=day?'Night':'Day';$('bDay').setAttribute('aria-label',day?'Switch to night':'Switch to day');
  $('best').hidden=!A;$('seat').hidden=!S;if(!A)$('fnd').hidden=true;$('hint').hidden=!h||!$('fnd').hidden;$('hint').textContent=h;$('sel').value='';
- $('ttl').textContent=S?'':A?E.name:blk.name;$('sub').textContent=S?'':A?pick?pick.name+', '+when(pick):'Tap a section':blk.shut?'Closed for construction in 2026.':`Tap a seat. Grey ones are taken. From ${money(blk.price)}.`;
+ $('ttl').textContent=S?'':A?E.name:blk.name;$('sub').textContent=S?'':A?pick?pick.name.replace(/^.* vs\. /,'vs. ').replace(' (preseason)','')+', '+when(pick):'Tap a section':blk.shut?'Closed for construction in 2026.':`Tap a seat. Grey ones are taken. From ${money(blk.price)}.`;
  if(S){const e=eye(seat),f=E.focus,b=seat.b,g=grp||[seat],ph=b.g0!==undefined&&!E.own;$('sNm').textContent=b.name;$('sRow').textContent=`Row ${lab(seat)}, ${nums(g)}. ${Math.round(Math.hypot(e[0]-f[0],e[1]-f[1],e[2]-f[2]))} m to ${E.spot}.`;
   $('sPr').textContent=seat.free?money(pr(seat)*g.length):'Taken';$('sNote').textContent=seat.free?g.length>1?`typical price for ${g.length}`:'typical price':'view only';
   const buy=pick&&safe(pick.url);$('buy').hidden=!buy;if(buy){$('buy').href=buy;$('buy').textContent=/ticketmaster/.test(buy)?'Real prices on Ticketmaster':'Tickets and real prices'}
   $('photo').href='https://aviewfrommyseat.com/venue/'+E.pv+'/'+(ph?b.no+'/':'');$('photo').textContent=ph?`See real photos from ${b.no}`:'See real photos of this venue'}
  save()}
 const save=()=>{const h=window.claude&&window.claude.hot;h&&h.snapshot&&h.snapshot(()=>({ev,ve,day,mode,no:blk&&blk.no,row:seat&&seat.row,num:seat&&seat.num}))};
-function change(k,v){mode='all';if(k!==ev||v!==ve)day=k!=='concert';blk=seat=hovSeat=null;if(k!==ev||v!==ve||!world)build(k,v);else paint();$('home').hidden=true;setRoof(0);R.shadowMap.needsUpdate=true;animate(clock);Object.assign(orbit,{az:asp()<.8?P2:.5,el:.95,z:1});fly=null;cam.near=2;reveal();live();idle=true;ui();hash(v+'-'+k)}
-$('back').onclick=()=>mode==='event'?home():back();
+function change(k,v){mode='all';if(k!==ev||v!==ve)day=k!=='concert';blk=seat=hovSeat=null;document.documentElement.style.setProperty('--go',TINT[v]);if(k!==ev||v!==ve||!world)build(k,v);else paint();setRoof(0);R.shadowMap.needsUpdate=true;animate(clock);Object.assign(orbit,{az:asp()<.8?P2:.5,el:.95,z:1});fly=null;cam.near=2;reveal();live();idle=true;ui();hash(v+'-'+k)}
+$('back').onclick=back;
 $('best').onclick=()=>{$('fnd').hidden=!$('fnd').hidden;if(!$('fnd').hidden)results();ui()};
 $('fMax').oninput=$('fN').oninput=results;$('fnd').onsubmit=e=>{e.preventDefault();results()};
 $('fOut').onclick=e=>{const b=e.target.closest('button');if(b){const g=found[+b.dataset.i].g;sit(g[g.length>>1],false,g)}};
@@ -682,7 +708,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();idle=false;zoom(Math.exp(Math
 /* ---------- loop ---------- */
 const size=()=>{R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.setSize(innerWidth,innerHeight,false);cam.aspect=asp();cam.updateProjectionMatrix();if(world&&mode!=='home'&&mode!=='event')fly?fly.b=goal():live();dirty=true};
 let last=0,slow=0,anim=0;
-const frame=t=>{requestAnimationFrame(frame);const dt=Math.min(50,t-last);last=t;if(!world||!$('home').hidden)return;
+const frame=t=>{requestAnimationFrame(frame);const dt=Math.min(50,t-last);last=t;if(!world||!($('home').hidden||$('home').classList.contains('gone')))return;
  if(fly){const F=fly,u=Math.min(1,Math.max(0,(performance.now()-F.t0)/F.dur)),k=u*u*u*(u*(u*6-15)+10),i=1-k;
   const p=new T.Vector3().addScaledVector(F.a.p,i*i).addScaledVector(F.m,2*i*k).addScaledVector(F.b.p,k*k);setRoof(F.k0+(F.k1-F.k0)*Math.min(1,k*1.15));if(mode==='seat'&&k>.3)reveal();
   put({p,y:F.a.y+F.dy*k,x:F.a.x+(F.b.x-F.a.x)*k,f:F.a.f+(F.b.f-F.a.f)*k});if(u===1){fly=null;cam.near=F.near;live()}}
