@@ -1,0 +1,30 @@
+name: Update events
+# Once a day, reads upcoming events from Ticketmaster and replaces the single commit on the "data" branch.
+# Only the latest list is kept, because Ticketmaster's terms don't allow archiving event data.
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: events
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-events.mjs /tmp/events.json
+        env:
+          TM_KEY: ${{ secrets.TM_KEY }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan data
+          git rm -rfq .
+          cp /tmp/events.json events.json
+          git add events.json
+          git commit -qm "Latest events"
+          git push -f origin data

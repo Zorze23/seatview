@@ -3,35 +3,41 @@
 <title>Seatview Toronto Ottawa Montreal</title>
 <meta name="description" content="An unofficial 3D view-from-my-seat app for the big Toronto, Ottawa and Montreal venues: Scotiabank Arena, BMO Field, Rogers Centre, Canadian Tire Centre, TD Place, Bell Centre, Stade Saputo and Molson Stadium. Pick a venue, tap a section, tap a seat and look around from it. Hockey, soccer, football and concerts, with a simple search by budget and group size.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Barlow+Condensed:wght@700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0c0e10;--ink:#f2f4f5;--dim:#a2a9b0;--pane:#121518eb;--line:#ffffff2b}
+:root{color-scheme:light;--bg:#fff;--ink:#14181c;--dim:#5a636c;--pane:#fffffff5;--line:#14181c24;--go:#1456e0}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;overflow:hidden}
 h1,h2,p{margin:0}h1,h2{font-weight:500;letter-spacing:-.015em}
 button,select,input{font:500 16px "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--pane);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px}
-button{cursor:pointer}button:hover,select:hover{border-color:#ffffff80}
-:focus-visible{outline:2px solid #fff;outline-offset:3px}
+button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
 #home{position:fixed;inset:0;overflow:auto;background:var(--bg);z-index:5;padding:clamp(24px,5vw,64px) max(5vw,18px) 36px}
 #home>*{max-width:1180px;margin-inline:auto}
-#home h1{font-size:clamp(32px,4.6vw,52px);line-height:1.08}
+#home h1{font-size:clamp(32px,4.6vw,52px);font-weight:600;line-height:1.08;letter-spacing:-.025em;text-wrap:balance}
 #home>p{margin-top:8px;font-size:17px;color:var(--dim)}
 #home.ev{padding-top:92px}
-.pic{position:relative;display:block;width:100%;padding:0;border:0;border-radius:10px;overflow:hidden;text-align:left;background:#1a1e22}
-.pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.pic:hover img{transform:scale(1.03)}
-.pic span{position:absolute;inset:auto 0 0;padding:44px 18px 15px;background:linear-gradient(#0000,#000c);font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.15;letter-spacing:-.01em}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:32px!important}.two .pic{aspect-ratio:16/10}
+.pic{display:block;width:100%;padding:0;border:0;border-radius:0;text-align:left;background:none}
+.pic img{display:block;width:100%;object-fit:cover;border-radius:14px;background:#eef1f4;transition:filter .25s}
+.pic:hover img{filter:brightness(1.07)}.pic:hover span{color:var(--go)}
+.pic span{display:block;padding:10px 2px 0;font-size:clamp(18px,2vw,22px);font-weight:600;line-height:1.25;letter-spacing:-.01em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 20px;margin-top:30px!important}.two img{aspect-ratio:16/10}
 .cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 18px;margin-top:36px!important}
 .cities h2{font-size:17px;color:var(--dim);margin-bottom:12px;letter-spacing:0}
-.cities .pic{aspect-ratio:4/3;margin-bottom:14px}
+.cities img{aspect-ratio:4/3}.cities .pic{margin-bottom:20px}
+#buy{background:var(--go);border-color:var(--go)!important;color:#fff!important}#buy:not([hidden])+#photo{margin-top:6px}
+.next{margin-top:28px!important}.next h2{font-size:22px;margin-bottom:10px}
+.next button{display:grid;grid-template-columns:minmax(150px,190px) minmax(0,1fr) auto;gap:4px 18px;align-items:baseline;width:100%;padding:13px 4px;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+.next button:hover span{text-decoration:underline;text-underline-offset:3px}.next b{font-weight:600;color:var(--go)}.next i{font-style:normal;color:var(--dim)}.next .more{display:block;color:var(--ink)}
+@media(max-width:760px){.next button{grid-template-columns:minmax(0,1fr)}}
 #home .fine{font-size:14px;margin-top:26px}
-@media(max-width:760px){.cities{grid-template-columns:minmax(0,1fr);gap:24px}.cities .pic{aspect-ratio:2/1}.two{gap:10px}.two .pic{aspect-ratio:1/1.12}.two .pic span{padding:44px 13px 12px}}
+@media(max-width:760px){.cities{grid-template-columns:minmax(0,1fr);gap:24px}.cities img{aspect-ratio:2/1}.two{gap:22px 14px;margin-top:24px!important}.two img{aspect-ratio:1}}
 </style>
 <main id="home"><h1>Loading Seatview</h1><p>Fetching the 3D library</p></main>
 <style>
@@ -40,22 +46,22 @@ button{cursor:pointer}button:hover,select:hover{border-color:#ffffff80}
 #vig{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .9s;background:radial-gradient(ellipse at 50% 45%,#0000 52%,#05030a99 100%)}#vig.on{opacity:1}
 #back{position:fixed;left:16px;top:16px;z-index:6}
 #bDay{position:fixed;right:16px;top:16px;z-index:3}
-#head{position:fixed;top:16px;left:108px;right:108px;text-align:center;pointer-events:none;text-shadow:0 1px 10px #000b}
-#head h1{font-size:clamp(20px,3vw,28px);line-height:1.2}#head p{font-size:15px;color:#d5dade}
+#head{position:fixed;top:16px;left:108px;right:108px;text-align:center;pointer-events:none;text-shadow:0 1px 10px #000b;color:#fff}
+#head h1{font-size:clamp(20px,3vw,28px);line-height:1.2}#head p{font-size:15px;color:#eef1f3}
 #tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--pane);border:1px solid var(--line);padding:8px 12px;border-radius:8px;font-size:14px;line-height:1.35;white-space:nowrap;z-index:3}
 #tip b{font-weight:600;font-size:15px;display:block}
 #dock{position:fixed;left:16px;right:16px;bottom:18px;display:grid;gap:12px;justify-items:center;pointer-events:none}
 #dock>*{pointer-events:auto}
-#hint{pointer-events:none!important;font-size:15px;color:#dfe3e6;text-align:center;text-shadow:0 1px 6px #000}
-#best{background:#f4f5f6;border-color:#f4f5f6;color:#111417;font-weight:600;min-height:50px;padding:0 26px}#best:hover{background:#fff}
-#seat,#fnd{background:var(--pane);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #0007}
+#hint{pointer-events:none!important;font-size:15px;color:#fff;text-align:center;text-shadow:0 1px 6px #000}
+#best{background:var(--go);border-color:var(--go);color:#fff;font-weight:600;min-height:50px;padding:0 26px}#best:hover{background:#0f48bf}
+#seat,#fnd{background:var(--pane);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px #0004}
 #seat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;align-items:start;width:min(520px,100%);padding:16px 18px}
 #seat h2{font-size:21px;line-height:1.25}#seat p,#seat .pr span{font-size:15px;color:var(--dim)}
 #seat .pr{text-align:right}#seat .pr b{display:block;font-size:21px;font-weight:500;line-height:1.25}
-#photo{grid-column:1/-1;color:var(--ink);min-height:44px;margin-top:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500}#photo:hover{border-color:#ffffff80}
+#buy,#photo{grid-column:1/-1;color:var(--ink);min-height:44px;margin-top:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:500}#buy:hover{background:#0f48bf!important}#photo:hover{border-color:#14181c70}
 #fnd{width:min(420px,100%);max-height:calc(100vh - 170px);overflow:auto;padding:18px}
 #fnd label{display:block;font-size:14px;color:var(--dim)}#fnd .f{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
-#fnd input,#fnd select{display:block;width:100%;margin-top:5px;padding:0 12px;background:#1d2125}
+#fnd input,#fnd select{display:block;width:100%;margin-top:5px;padding:0 12px;background:#f3f5f7}
 #fOut button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 2px;font-weight:400;font-size:14px;line-height:1.45}#fOut button:hover{background:#ffffff0f}
 #fOut b{font-weight:500;font-size:16px}#fOut b+b{text-align:right}#fOut span{grid-column:1/-1;color:var(--dim)}#fOut p{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
 #fnd .or{border-top:1px solid var(--line);padding-top:14px}
@@ -74,7 +80,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:#ffffff80}
   <div id="fOut" aria-live="polite"></div>
   <label class="or">Already know your section?<select id="sel"></select></label></form>
  <button id="best" hidden>Find me a seat</button>
- <section id="seat" aria-label="This seat" hidden><div><h2 id="sNm"></h2><p id="sRow"></p></div><div class="pr"><b id="sPr"></b><span id="sNote"></span></div><a id="photo" target="_blank" rel="noopener" href="https://aviewfrommyseat.com/">See real photos</a></section>
+ <section id="seat" aria-label="This seat" hidden><div><h2 id="sNm"></h2><p id="sRow"></p></div><div class="pr"><b id="sPr"></b><span id="sNote"></span></div><a id="buy" target="_blank" rel="noopener" hidden>Real prices on Ticketmaster</a><a id="photo" target="_blank" rel="noopener" href="https://aviewfrommyseat.com/">See real photos</a></section>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -126,7 +132,10 @@ const VEN={
  bell:{seat:'#a5162a',look:'bell',pal:['#3f3d3e','#6a6667'],led:['#e9eef5','#c51f30'],gap:4.6,head:8,out:[94,77,2],pv:'Centre+Bell',name:'Bell Centre',city:'Montreal',cap:21105,A:32.5,B:15,r:8.8,roof:2,suite:1,sides:['Bench side','End','Penalty box side','End'],col:['#b81d2c','#e0705a','#a9bfe6'],hot:'#a81927',
   tiers:[[101,24,29,.4,0],[201,24,6,.5,0],[301,36,15,.66,0],[401,36,4,.72,0]],lab:(b,i)=>b.tier===0?i<7?AZ(i)+AZ(i):AZ(i-6):AZ(i)}
 };
-const PRICE={soccer:[165,110,75],football:[210,140,85],hockey:[185,120,70],concert:[240,150,95]};
+/* rough average ticket price at each venue, in Canadian dollars; the README says where each one comes from.
+   Seats are then weighted by section and row, and scaled so the whole venue still averages this. */
+const PRICE={hockey:{scotia:210,ctc:105,bell:300},soccer:{bmo:60,tdplace:45,saputo:55},football:{bmo:55,tdplace:70,molson:75},concert:{scotia:140,ctc:140,bell:140,rogers:300}};
+const WEIGHT=[1.55,1,.62];
 const C=h=>new T.Color(h).convertSRGBToLinear(), P2=Math.PI/2, DEP=.82;let SW=.5;
 const lam=(h,o)=>new T.MeshLambertMaterial(Object.assign({color:C(h)},o)), bas=(h,o)=>new T.MeshBasicMaterial(Object.assign({color:C(h)},o));
 const rnd=s=>{const x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)};
@@ -385,7 +394,7 @@ function trees(add,n,r0,r1,ok){const a=[],c=new T.Color();for(let i=0;i<n;i++){c
 
 function build(key,vk){
  if(world){scene.remove(world);world.traverse(o=>{if(o.geometry&&!KEEP.has(o.geometry))o.geometry.dispose();if(o.isInstancedMesh)o.dispose();[].concat(o.material||[]).forEach(m=>{if(m.map&&m.map!==glow)m.map.dispose();m.dispose()})})}
- ev=key;ve=vk;E=Object.assign({},VEN[vk],EV[key],{open:VEN[vk].roof<2,price:PRICE[key],board:VEN[vk].name.toUpperCase()});const SK=E.big||1,SX=E.big?-(E.A-5)+28*SK:0;if(key==='concert')E.focus=[-22*SK+SX,3.4*SK,0];world=new T.Group();scene.add(world);near=null;squads=[];if(mirror){mirror.rt.dispose();mirror=null}path=mkPath(E.A,E.B,E.r);blocks=[];seats=[];roofMats=[];beams=[];hov=hovSeat=null;
+ ev=key;ve=vk;E=Object.assign({},VEN[vk],EV[key],{open:VEN[vk].roof<2,avg:PRICE[key][vk],scale:1,board:VEN[vk].name.toUpperCase()});const SK=E.big||1,SX=E.big?-(E.A-5)+28*SK:0;if(key==='concert')E.focus=[-22*SK+SX,3.4*SK,0];world=new T.Group();scene.add(world);near=null;squads=[];if(mirror){mirror.rt.dispose();mirror=null}path=mkPath(E.A,E.B,E.r);blocks=[];seats=[];roofMats=[];beams=[];hov=hovSeat=null;
  
  let into=world;const add=(...m)=>into.add(...m),clear=m=>{m.userData.min=.3;return fade(m)},fade=m=>{m.transparent=true;m.userData.o=m.opacity;roofMats.push(m);return m};
  const d1=2,y1=1.4,TI=[];let dd=d1,yy=y1;
@@ -454,6 +463,7 @@ function build(key,vk){
  const f0=E.big?E.focus[0]+15.5:-12,fa=E.big?6:3,fc=E.big?5:3;if(key==='concert')for(let a=0;a<fa;a++)for(let c=0;c<fc;c++){const x0=f0+a*14.4,z0=-(fc*9.4-.4)/2+c*9.4,b=mk({name:'Floor '+'ABCDEF'[a]+(c+1),no:'ABCDEF'[a]+(c+1),tier:-1,x:x0+6.5,y:.4,z:z0+4.5,nx:1,nz:0,cat:a<fa/3?0:a<fa*.7?1:2,where:'Floor seating',gate:'Floor',rect:[x0,z0,13,9]});
    for(let i=0;i<13;i++)for(let j=0;j<14;j++)push(b,x0+.6+i,0,z0+.4+j*SW,1,0,i+1,j+1);
    b.hit=new T.Mesh(new T.PlaneGeometry(13,9).rotateX(-P2).translate(b.x,1.1,b.z),bas('#ffffff',{transparent:true,opacity:.42,depthWrite:false}))}
+ E.scale=E.avg*seats.length/seats.reduce((n,q)=>n+weigh(q),0);$('fMax').value=Math.ceil(E.avg/10)*10;
  blocks.forEach(b=>{b.hit.visible=false;b.hit.userData.b=b;add(b.hit);b.price=Math.min(...b.seats.map(pr))});
  const im=new T.InstancedMesh(chair,new T.MeshPhongMaterial({specular:C('#6a6a6a'),shininess:26}),seats.length);im.receiveShadow=true;const o=new T.Object3D();im.frustumCulled=false;
  seats.forEach((s,i)=>{o.position.set(s.x,s.y,s.z);o.rotation.y=Math.atan2(-s.nx,-s.nz);o.updateMatrix();im.setMatrixAt(i,o.matrix)});add(im);V.im=im;
@@ -515,7 +525,7 @@ function build(key,vk){
  /* roof: fades away for the overview */
  sections();paint();
 }
-const pr=s=>Math.round(E.price[s.b.cat]*(1.14-.3*(s.row-1)/Math.max(1,(s.b.n||13)-1))/5)*5;
+const weigh=s=>WEIGHT[s.b.cat]*(1.14-.3*(s.row-1)/Math.max(1,(s.b.n||13)-1)),pr=s=>Math.max(5,Math.round(E.scale*weigh(s)/5)*5);
 const lab=s=>s.b.tier<0?ve==='bell'?AZ(s.row):s.row:E.lab?E.lab(s.b,s.row):s.row;
 
 
@@ -603,12 +613,21 @@ const CITY=['Toronto','Ottawa','Montreal'];
 const pic=(f,l,a)=>`<button class="pic" ${a}><img src="img/${f}.jpg" alt=""><span>${l}</span></button>`;
 function show(cls,html,back){$('home').className=cls;$('home').hidden=false;$('back').hidden=!back;$('bDay').hidden=true;$('fnd').hidden=true;tip();$('home').innerHTML=html;$('home').scrollTop=0}
 /* step 1: the sport */
-function home(){mode='home';show('',`<h1>See the view before you buy</h1><p>What are you going to?</p><div class="two">${['hockey','soccer','football','concert'].map(k=>pic(k,EV[k].tab,`data-k="${k}"`)).join('')}</div><p class="fine">Unofficial demo, not affiliated with any venue. The 3D models are approximate, and prices and availability are made up.</p>`);hash('home');save()}
+function home(){mode='home';show('',`<h1>See the view before you buy</h1><p>What are you going to?</p><div class="two">${['hockey','soccer','football','concert'].map(k=>pic(k,EV[k].tab,`data-k="${k}"`)).join('')}</div><p class="fine">Unofficial demo, not affiliated with any venue. The 3D models are approximate, prices are rough averages for each venue in Canadian dollars, and which seats are free is made up.</p>`);hash('home');save()}
+/* upcoming events: a daily file made from Ticketmaster by .github/workflows/events.yml. Without it the app works as before. */
+const FEED='https://raw.githubusercontent.com/Zorze23/seatview/data/events.json';let news={events:[]},pick=null,allEv=false;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),two=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
+const safe=u=>{try{const q=new URL(u);return q.protocol==='https:'?q.href:''}catch(e){return''}};
+const when=(e,o)=>new Date(e.date+'T'+(e.time||'12:00')).toLocaleString('en-CA',Object.assign({weekday:'short',month:'short',day:'numeric'},o&&e.time?{hour:'numeric',minute:'2-digit'}:{}));
+const coming=k=>news.events.filter(e=>e.k===k&&EV[k].at.includes(e.v)&&e.date>=today());
+const listing=k=>{const L=coming(k);if(!L.length)return'';const n=allEv?L.length:6;
+ return`<div class="next"><h2>Coming up</h2>${L.slice(0,n).map(e=>`<button type="button" data-e="${news.events.indexOf(e)}"><b>${e.postponed?'Postponed':when(e,1)}</b><span>${esc(e.name)}</span><i>${VEN[e.v].name}${e.min?`, from ${money(e.min)}`:''}</i></button>`).join('')}${L.length>n?`<button type="button" class="more" data-more="1">Show all ${L.length}</button>`:''}<p class="fine">Event dates from Ticketmaster, updated ${new Date(news.updated).toLocaleDateString('en-CA',{month:'long',day:'numeric'})}.</p></div>`};
+fetch(FEED).then(q=>q.ok?q.json():null).then(d=>{if(d&&Array.isArray(d.events)){news=d;if(mode==='event'&&sport&&!$('home').hidden)venues(sport)}}).catch(()=>{});
 /* step 2: the city, with its stadiums for that sport under it */
 let sport=null;
-function venues(k){sport=k;mode='event';show('ev',`<h1>${EV[k].tab}</h1><p>Choose your city and venue.</p><div class="cities">${CITY.map(c=>[c,EV[k].at.filter(v=>VEN[v].city===c)]).filter(([,l])=>l.length).map(([c,l])=>`<section><h2>${c}</h2>${l.map(v=>pic(v+'-'+k,VEN[v].name,`data-v="${v}"`)).join('')}</section>`).join('')}</div>`,true)}
+function venues(k){if(k!==sport)allEv=false;pick=null;sport=k;mode='event';show('ev',`<h1>${EV[k].tab}</h1><p>Choose your city and venue.</p><div class="cities">${CITY.map(c=>[c,EV[k].at.filter(v=>VEN[v].city===c)]).filter(([,l])=>l.length).map(([c,l])=>`<section><h2>${c}</h2>${l.map(v=>pic(v+'-'+k,VEN[v].name,`data-v="${v}"`)).join('')}</section>`).join('')}</div>${listing(k)}`,true)}
 function enter(k,v,then){$('home').className='ev';$('home').innerHTML=`<h1>Opening ${VEN[v].name}</h1><p>Building the seats</p>`;$('back').hidden=true;setTimeout(()=>{try{change(k,v);then&&then()}catch(e){console.error(e);fail('Something went wrong while building the venue: '+e.message)}},60)}
-$('home').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.k?venues(b.dataset.k):enter(sport,b.dataset.v)};
+$('home').onclick=e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;if(D.more){allEv=true;const y=$('home').scrollTop;venues(sport);$('home').scrollTop=y}else if(D.e){const e=news.events[+D.e];pick=e;enter(e.k,e.v)}else D.k?venues(D.k):enter(sport,D.v)};
 const hash=h=>{try{if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}catch(e){}};
 const sections=()=>{const grp=(l,f)=>{const a=blocks.filter(f);return a.length?`<optgroup label="${l}">${a.map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</optgroup>`:''};
  $('sel').innerHTML='<option value="">Choose a section</option>'+grp('Floor',b=>b.tier<0)+V.TI.map(t=>grp(t.lv?t.lv[0].toUpperCase()+t.lv.slice(1)+' level':'Level '+t.base,b=>b.tier===t.i)).join('')};
@@ -618,9 +637,10 @@ const learned=()=>{const k=mode==='seat'?'seat':'all';if(!seen[k]){seen[k]=1;try
 function ui(){const S=mode==='seat',A=mode==='all',h=S&&!seen.seat?'Drag to look around. Tap another seat to move there.':A&&!seen.all?'Drag to spin the venue':'';
  $('back').hidden=false;$('vig').classList.toggle('on',S&&!(day&&E.open));$('bDay').hidden=!E.open;$('bDay').textContent=day?'Night':'Day';$('bDay').setAttribute('aria-label',day?'Switch to night':'Switch to day');
  $('best').hidden=!A;$('seat').hidden=!S;if(!A)$('fnd').hidden=true;$('hint').hidden=!h||!$('fnd').hidden;$('hint').textContent=h;$('sel').value='';
- $('ttl').textContent=S?'':A?E.name:blk.name;$('sub').textContent=S?'':A?'Tap a section':blk.shut?'Closed for construction in 2026.':`Tap a seat. Grey ones are taken. From ${money(blk.price)}.`;
+ $('ttl').textContent=S?'':A?E.name:blk.name;$('sub').textContent=S?'':A?pick?pick.name+', '+when(pick):'Tap a section':blk.shut?'Closed for construction in 2026.':`Tap a seat. Grey ones are taken. From ${money(blk.price)}.`;
  if(S){const e=eye(seat),f=E.focus,b=seat.b,g=grp||[seat],ph=b.g0!==undefined&&!E.own;$('sNm').textContent=b.name;$('sRow').textContent=`Row ${lab(seat)}, ${nums(g)}. ${Math.round(Math.hypot(e[0]-f[0],e[1]-f[1],e[2]-f[2]))} m to ${E.spot}.`;
-  $('sPr').textContent=seat.free?money(pr(seat)*g.length):'Taken';$('sNote').textContent=seat.free?g.length>1?`sample price for ${g.length}`:'sample price':'view only';
+  $('sPr').textContent=seat.free?money(pr(seat)*g.length):'Taken';$('sNote').textContent=seat.free?g.length>1?`typical price for ${g.length}`:'typical price':'view only';
+  const buy=pick&&safe(pick.url);$('buy').hidden=!buy;if(buy)$('buy').href=buy;
   $('photo').href='https://aviewfrommyseat.com/venue/'+E.pv+'/'+(ph?b.no+'/':'');$('photo').textContent=ph?`See real photos from ${b.no}`:'See real photos of this venue'}
  save()}
 const save=()=>{const h=window.claude&&window.claude.hot;h&&h.snapshot&&h.snapshot(()=>({ev,ve,day,mode,no:blk&&blk.no,row:seat&&seat.row,num:seat&&seat.num}))};
