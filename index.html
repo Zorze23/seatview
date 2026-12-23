@@ -650,7 +650,7 @@ function home(){mode='home';pick=null;const H=$('home');H.className='';H.hidden=
 function settle(now){const H=$('home'),reel=H.querySelector('.reel');if(!reel||H.className)return;const v=at()[Math.max(0,Math.min(at().length-1,Math.round(reel.scrollLeft/Math.max(1,reel.clientWidth))))];if(v===spot&&H.dataset.at===v+sport&&H.querySelector('[aria-current]'))return;spot=v;H.dataset.at=v+sport;document.documentElement.style.setProperty('--go',TINT[v]);
  H.querySelectorAll('.stops [data-to]').forEach(b=>b.dataset.to===v?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));H.querySelectorAll('.step').forEach(b=>b.disabled=!at()[at().indexOf(v)+ +b.dataset.by]);
  H.querySelectorAll('.slide').forEach(el=>{const here=el.dataset.v===v;el.inert=!here;let m=el.querySelector('video');if(here&&!m&&!calm&&CLIPS){m=document.createElement('video');Object.assign(m,{muted:true,loop:true,playsInline:true,src:`loops/${shape()}/${v}-${sport}.mp4`});m.setAttribute('muted','');m.setAttribute('playsinline','');m.style.opacity=0;m.onplaying=()=>m.style.opacity=1;el.querySelector('img').after(m)}if(m)here?m.play().catch(()=>{}):m.pause()})}
-const CLIPS=true;
+const CLIPS=false;
 const slideTo=v=>{const r=$('home').querySelector('.reel'),i=at().indexOf(v);if(r&&i>=0)r.scrollTo({left:i*r.clientWidth,behavior:calm?'auto':'smooth'})};
 const popup=(t,h)=>{const d=$('home').querySelector('.sheet');d.innerHTML=`<header><h3>${t}</h3><button type="button" data-close="1">Close</button></header>${h}`;d.showModal();d.scrollTop=0};
 /* open a venue: the words fade, the seats are built behind the picture, then the picture fades */
