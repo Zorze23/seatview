@@ -25,13 +25,14 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 .reel{position:absolute;inset:0;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.reel::-webkit-scrollbar{display:none}
 .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
 .slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
-.slide::after{content:"";position:absolute;inset:auto 0 0;height:62%;background:linear-gradient(#0000,#000a 62%,#000c);pointer-events:none}
+.slide::after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(#0000,#0007 55%,#000a);pointer-events:none}
 .text{position:absolute;z-index:1;left:clamp(20px,4vw,60px);right:20px;bottom:104px}
 .text small{display:block;font-size:19px;font-weight:500}
+.text{text-shadow:0 1px 14px #0006}.acts .go{text-shadow:none}
 .text h2{font-size:clamp(58px,9.4vw,150px);font-weight:750;font-stretch:66%;line-height:.88;letter-spacing:-.015em;text-wrap:balance;margin:4px 0 24px}
 .acts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .acts .go{min-height:54px;padding:0 28px;border:0;border-radius:4px;background:#fff;color:#14181c;font-size:18px;font-weight:700}.acts .go:hover{background:#e6eaee}
-.acts .when{padding:0;border:0;border-radius:0;background:none;color:#fff;font-size:17px;text-align:left}.acts .when u{text-underline-offset:4px;margin-left:10px}
+.acts .when{padding:0;line-height:1.5;border:0;border-radius:0;background:none;color:#fff;font-size:17px;text-align:left}.acts .when u{white-space:nowrap;text-underline-offset:4px;margin-left:10px}
 /* sports along the top, venues along the bottom */
 .top{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:6px;padding:14px clamp(10px,3.3vw,48px) 40px;background:linear-gradient(#0009,#0000);pointer-events:none}.top>*{pointer-events:auto}
 .top button,.stops button{border:0;border-radius:0;background:none;color:#fff;padding:0 12px;font-size:17px;font-weight:500}
@@ -632,14 +633,14 @@ const safe=u=>{try{const q=new URL(u);return q.protocol==='https:'?q.href:''}cat
 const when=(e,o)=>new Date(e.date+'T'+(e.time||'12:00')).toLocaleString('en-CA',Object.assign({weekday:'short',month:'short',day:'numeric'},o&&e.time?{hour:'numeric',minute:'2-digit'}:{}));
 const long=d=>new Date(d).toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'});
 const coming=(k,v)=>news.events.filter(e=>e.k===k&&e.v===v&&e.date>=today());
-const rows=(k,v)=>`<div class="dates">${coming(k,v).map(e=>`<button type="button" data-e="${news.events.indexOf(e)}"><b>${when(e)}</b><span>${esc(e.name)}</span><i>${e.postponed?'Postponed':clock12(e)}</i></button>`).join('')}</div>`;
+const rows=(k,v)=>`<div class="dates">${coming(k,v).map(e=>`<button type="button" data-e="${news.events.indexOf(e)}"><b>${when(e)}</b><span>${esc(e.name.replace(/^.* vs\. /,'vs. '))}</span><i>${e.postponed?'Postponed':clock12(e)}</i></button>`).join('')}</div>`;
 const clock12=e=>e.time?when(e,1).split(', ').pop():'Time to come';
 const pull=(u,f)=>fetch(u).then(q=>q.ok?q.json():null).then(d=>{if(!d||!Array.isArray(d.events))return;f(d);news.events=news.events.concat(d.events.filter(e=>VEN[e.v]&&EV[e.k])).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1);if(mode==='home'&&$('home').className==='')$('home').querySelectorAll('.slide').forEach(nextUp)}).catch(()=>{});
 pull(FEED,d=>news.updated=d.updated);pull('schedule.json',d=>news.checked=d.checked);
 /* the start screen: one full-screen venue at a time. Sports along the top, swipe or step between venues */
 let sport='hockey',spot='scotia';
 const shape=()=>innerWidth/innerHeight<.9?'p':'w',at=()=>EV[sport].at,short=v=>at().filter(x=>VEN[x].city===VEN[v].city).length>1?VEN[v].name.split(' ')[0]:VEN[v].city;
-const nextUp=el=>{const L=coming(sport,el.dataset.v),e=L[0],w=el.querySelector('.when');w.hidden=!e;if(e)w.innerHTML=`${esc(e.name.replace(/^.* vs\. /,'vs. ').replace(' (preseason)',''))}, ${when(e)}<u>${L.length>1?`All ${L.length} dates`:'See date'}</u>`};
+const nextUp=el=>{const L=coming(sport,el.dataset.v),e=L[0],w=el.querySelector('.when');w.hidden=!e;if(e)w.innerHTML=`Next: ${esc(e.name.replace(/^.* vs\. /,'vs. ').replace(' (preseason)',''))}, ${when(e)}<u>${L.length>1?`All ${L.length} dates`:'See date'}</u>`};
 function home(){mode='home';pick=null;const H=$('home');H.className='';H.hidden=false;['back','bDay','fnd'].forEach(i=>$(i).hidden=true);tip();
  H.innerHTML=`<nav class="top" aria-label="Sport">${['hockey','soccer','football','concert'].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sport}">${k==='concert'?'Concerts':EV[k].tab}</button>`).join('')}<button type="button" class="info" data-info="1">About</button></nav>
 <div class="reel" tabindex="-1">${at().map(v=>`<section class="slide" data-v="${v}" aria-label="${VEN[v].name}"><img src="loops/${shape()}/${v}-${sport}.jpg" alt=""><div class="text"><small>${VEN[v].city}</small><h2>${VEN[v].name}</h2><div class="acts"><button type="button" class="go" data-go="1">Choose a seat</button><button type="button" class="when" data-all="1" hidden></button></div></div></section>`).join('')}</div>
