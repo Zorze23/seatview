@@ -614,15 +614,17 @@ const pic=(f,l,a)=>`<button class="pic" ${a}><img src="img/${f}.jpg" alt=""><spa
 function show(cls,html,back){$('home').className=cls;$('home').hidden=false;$('back').hidden=!back;$('bDay').hidden=true;$('fnd').hidden=true;tip();$('home').innerHTML=html;$('home').scrollTop=0}
 /* step 1: the sport */
 function home(){mode='home';show('',`<h1>See the view before you buy</h1><p>What are you going to?</p><div class="two">${['hockey','soccer','football','concert'].map(k=>pic(k,EV[k].tab,`data-k="${k}"`)).join('')}</div><p class="fine">Unofficial demo, not affiliated with any venue. The 3D models are approximate, prices are rough averages for each venue in Canadian dollars, and which seats are free is made up.</p>`);hash('home');save()}
-/* upcoming events: a daily file made from Ticketmaster by .github/workflows/events.yml. Without it the app works as before. */
+/* upcoming events: hockey comes from a daily file (.github/workflows/events.yml), the rest from schedule.json, which is kept by hand. */
 const FEED='https://raw.githubusercontent.com/Zorze23/seatview/data/events.json';let news={events:[]},pick=null,allEv=false;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),two=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
 const safe=u=>{try{const q=new URL(u);return q.protocol==='https:'?q.href:''}catch(e){return''}};
 const when=(e,o)=>new Date(e.date+'T'+(e.time||'12:00')).toLocaleString('en-CA',Object.assign({weekday:'short',month:'short',day:'numeric'},o&&e.time?{hour:'numeric',minute:'2-digit'}:{}));
+const long=d=>new Date(d).toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'});
 const coming=k=>news.events.filter(e=>e.k===k&&EV[k].at.includes(e.v)&&e.date>=today());
 const listing=k=>{const L=coming(k);if(!L.length)return'';const n=allEv?L.length:6;
- return`<div class="next"><h2>Coming up</h2>${L.slice(0,n).map(e=>`<button type="button" data-e="${news.events.indexOf(e)}"><b>${e.postponed?'Postponed':when(e,1)}</b><span>${esc(e.name)}</span><i>${VEN[e.v].name}${e.min?`, from ${money(e.min)}`:''}</i></button>`).join('')}${L.length>n?`<button type="button" class="more" data-more="1">Show all ${L.length}</button>`:''}<p class="fine">Event dates from Ticketmaster, updated ${new Date(news.updated).toLocaleDateString('en-CA',{month:'long',day:'numeric'})}.</p></div>`};
-fetch(FEED).then(q=>q.ok?q.json():null).then(d=>{if(d&&Array.isArray(d.events)){news=d;if(mode==='event'&&sport&&!$('home').hidden)venues(sport)}}).catch(()=>{});
+ return`<div class="next"><h2>Coming up</h2>${L.slice(0,n).map(e=>`<button type="button" data-e="${news.events.indexOf(e)}"><b>${e.postponed?'Postponed':when(e,1)}</b><span>${esc(e.name)}</span><i>${VEN[e.v].name}${e.min?`, from ${money(e.min)}`:''}</i></button>`).join('')}${L.length>n?`<button type="button" class="more" data-more="1">Show all ${L.length}</button>`:''}<p class="fine">${k==='hockey'?`Dates from the NHL, updated ${long(news.updated)}.`:`${k==='concert'?'Only a few big shows are listed. ':''}Dates last checked ${long(news.checked+'T12:00')}.`} Check with the venue before you go.</p></div>`};
+const pull=(u,f)=>fetch(u).then(q=>q.ok?q.json():null).then(d=>{if(!d||!Array.isArray(d.events))return;f(d);news.events=news.events.concat(d.events.filter(e=>VEN[e.v]&&EV[e.k])).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1);if(mode==='event'&&sport&&!$('home').hidden)venues(sport)}).catch(()=>{});
+pull(FEED,d=>news.updated=d.updated);pull('schedule.json',d=>news.checked=d.checked);
 /* step 2: the city, with its stadiums for that sport under it */
 let sport=null;
 function venues(k){if(k!==sport)allEv=false;pick=null;sport=k;mode='event';show('ev',`<h1>${EV[k].tab}</h1><p>Choose your city and venue.</p><div class="cities">${CITY.map(c=>[c,EV[k].at.filter(v=>VEN[v].city===c)]).filter(([,l])=>l.length).map(([c,l])=>`<section><h2>${c}</h2>${l.map(v=>pic(v+'-'+k,VEN[v].name,`data-v="${v}"`)).join('')}</section>`).join('')}</div>${listing(k)}`,true)}
@@ -640,7 +642,7 @@ function ui(){const S=mode==='seat',A=mode==='all',h=S&&!seen.seat?'Drag to look
  $('ttl').textContent=S?'':A?E.name:blk.name;$('sub').textContent=S?'':A?pick?pick.name+', '+when(pick):'Tap a section':blk.shut?'Closed for construction in 2026.':`Tap a seat. Grey ones are taken. From ${money(blk.price)}.`;
  if(S){const e=eye(seat),f=E.focus,b=seat.b,g=grp||[seat],ph=b.g0!==undefined&&!E.own;$('sNm').textContent=b.name;$('sRow').textContent=`Row ${lab(seat)}, ${nums(g)}. ${Math.round(Math.hypot(e[0]-f[0],e[1]-f[1],e[2]-f[2]))} m to ${E.spot}.`;
   $('sPr').textContent=seat.free?money(pr(seat)*g.length):'Taken';$('sNote').textContent=seat.free?g.length>1?`typical price for ${g.length}`:'typical price':'view only';
-  const buy=pick&&safe(pick.url);$('buy').hidden=!buy;if(buy)$('buy').href=buy;
+  const buy=pick&&safe(pick.url);$('buy').hidden=!buy;if(buy){$('buy').href=buy;$('buy').textContent=/ticketmaster/.test(buy)?'Real prices on Ticketmaster':'Tickets and real prices'}
   $('photo').href='https://aviewfrommyseat.com/venue/'+E.pv+'/'+(ph?b.no+'/':'');$('photo').textContent=ph?`See real photos from ${b.no}`:'See real photos of this venue'}
  save()}
 const save=()=>{const h=window.claude&&window.claude.hot;h&&h.snapshot&&h.snapshot(()=>({ev,ve,day,mode,no:blk&&blk.no,row:seat&&seat.row,num:seat&&seat.num}))};

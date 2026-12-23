@@ -1,6 +1,5 @@
 name: Update events
-# Once a day, reads upcoming events from Ticketmaster and replaces the single commit on the "data" branch.
-# Only the latest list is kept, because Ticketmaster's terms don't allow archiving event data.
+# Once a day, reads upcoming NHL home games and replaces the single commit on the "data" branch.
 on:
   schedule:
     - cron: '23 9 * * *'
@@ -17,8 +16,6 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/fetch-events.mjs /tmp/events.json
-        env:
-          TM_KEY: ${{ secrets.TM_KEY }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

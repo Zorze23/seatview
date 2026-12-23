@@ -16,9 +16,8 @@ To run it locally, start `python3 -m http.server` in this folder and open http:/
 
 ## Upcoming events
 
-`.github/workflows/events.yml` runs once a day. It reads upcoming events from Ticketmaster's Discovery API (`scripts/fetch-events.mjs`) and replaces the file on the `data` branch, which the site loads. The list shows only when that file exists. Past lists aren't kept, because Ticketmaster's terms don't allow archiving.
-
-Setup: get a free key at https://developer.ticketmaster.com, save it as a repository secret named `TM_KEY`, then run "Update events" from the Actions tab.
+- **Hockey** updates itself. `.github/workflows/events.yml` runs once a day, reads the Leafs, Senators and Canadiens home schedules from the NHL's public web feed (`scripts/fetch-events.mjs`) and saves them on the `data` branch, which the site loads. No key is needed. The feed is undocumented, so it could change.
+- **Soccer, football and concerts** are in `schedule.json`, checked by hand against team, venue and ticket pages on December 23, 2026. Atlético Ottawa isn't in it, because no 2027 schedule was found. The concert list is only a few big shows. Past dates hide themselves.
 
 ## Prices
 
