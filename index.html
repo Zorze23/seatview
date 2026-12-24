@@ -39,7 +39,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 .top [aria-current]{font-weight:700;box-shadow:inset 0 -3px #fff}
 .top .info{margin-left:auto}
 .city{position:relative}
-.menu{position:absolute;left:0;top:100%;padding-top:10px;width:430px;opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s}
+.menu{position:absolute;left:0;top:100%;padding-top:10px;width:min(430px,calc(100vw - 230px));opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s}
 .city.open .menu{opacity:1;visibility:visible}
 .menu>div{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px #0006}
 #home .rows button{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:baseline;width:100%;min-height:52px;padding:12px 20px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:#fff;color:var(--ink);text-align:left;font-size:17px;font-weight:600;line-height:1.25}
@@ -47,6 +47,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 #home .menu .rows button:hover,#home .rows button:focus-visible{background:var(--c);color:#fff}#home .menu .rows button:hover b,#home .rows button:focus-visible b{color:#fff}
 #home .rows [aria-current]{box-shadow:inset 5px 0 var(--c)}#home .rows button:focus-visible{outline-offset:-5px}
 .sheet .rows{margin:0 -24px}#home .sheet .rows button{padding:14px 24px;min-height:58px}
+@media(max-width:560px),(hover:none){.menu{display:none}}
 /* a look at the arena under the pointer, laid over the current one */
 .peek{position:absolute;inset:0;z-index:1;animation:peek .22s;pointer-events:none}@keyframes peek{from{opacity:0}}
 .stops{position:absolute;z-index:2;right:clamp(16px,3.3vw,48px);bottom:26px;display:flex;gap:6px}
@@ -62,7 +63,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 #home.opening .text,#home.opening .top,#home.opening .stops{opacity:0;transition:opacity .25s}
 .wait{position:absolute;z-index:3;left:20px;right:20px;bottom:40px;text-align:center;font-size:19px;font-weight:600;text-wrap:balance}
 #home.gone{opacity:0;pointer-events:none}
-@media(max-width:760px){.top{gap:0;padding:8px 8px 34px}.top button{font-size:17px;padding:0 12px}.menu{display:none}.text{bottom:34px}.text h2{font-size:clamp(56px,17.5vw,84px);margin-bottom:18px}.acts .go{width:100%}.stops{display:none}}
+@media(max-width:760px){.top{gap:0;padding:8px 8px 34px}.top button{font-size:17px;padding:0 12px}.text{bottom:34px}.text h2{font-size:clamp(56px,17.5vw,84px);margin-bottom:18px}.acts .go{width:100%}.stops{display:none}}
 #buy{background:var(--go);border-color:var(--go)!important;color:#fff!important}#buy:not([hidden])+#photo{margin-top:6px}
 </style>
 <main id="home" class="msg"><h1>Loading Seatview</h1></main>
@@ -666,7 +667,7 @@ function settle(now){const H=$('home'),reel=H.querySelector('.reel');if(!reel||H
 const CLIPS=true;
 const slideTo=v=>{const r=$('home').querySelector('.reel'),i=at().indexOf(v);if(r&&i>=0)r.scrollTo({left:i*r.clientWidth,behavior:calm?'auto':'smooth'})};
 /* city menus: they open under a mouse, by keyboard, or as a sheet on small or touch screens */
-const wide=()=>innerWidth>760&&matchMedia('(hover:hover)').matches;
+const wide=()=>innerWidth>560&&matchMedia('(hover:hover)').matches;
 const shut=open=>$('home').querySelectorAll('.city').forEach(c=>{const on=c.dataset.c===open;c.classList.toggle('open',on);c.firstChild.setAttribute('aria-expanded',on)});
 const peek=(k,v)=>{const H=$('home'),old=H.querySelector('.peek');if(old&&k&&old.dataset.id===v+k)return;if(k&&!(k===sport&&v===spot)){const p=document.createElement('div');p.className='peek slide';p.dataset.id=v+k;p.setAttribute('aria-hidden','true');p.innerHTML=`<img src="loops/${shape()}/${v}-${k}.jpg" alt=""><div class="text">${words(k,v)}<div class="acts" style="height:54px"></div></div>`;H.querySelector('.reel').after(p);if(old)setTimeout(()=>old.remove(),220)}else if(old)old.remove()};
 function menus(H){let late=0;const show=b=>{const q=b&&b.closest('.rows button');q?peek(q.dataset.k,q.dataset.v):peek()};
