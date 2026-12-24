@@ -26,20 +26,31 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden}
 .slide img,.slide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none}
 .slide::after{content:"";position:absolute;inset:auto 0 0;height:56%;background:linear-gradient(#0000,#0007 55%,#000a);pointer-events:none}
-.text{position:absolute;z-index:1;left:clamp(20px,4vw,60px);right:20px;bottom:104px}
+.text{position:absolute;z-index:1;left:clamp(20px,4vw,60px);right:20px;bottom:52px}
 .text small{display:block;font-size:19px;font-weight:500}
 .text{text-shadow:0 1px 14px #0006}.acts .go{text-shadow:none}
 .text h2{font-size:clamp(58px,9.4vw,150px);font-weight:750;font-stretch:66%;line-height:.88;letter-spacing:-.015em;text-wrap:balance;margin:4px 0 24px}
 .acts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
 .acts .go{min-height:54px;padding:0 28px;border:0;border-radius:4px;background:#fff;color:#14181c;font-size:18px;font-weight:700}.acts .go:hover{background:#e6eaee}
 .acts .when{padding:0;line-height:1.5;border:0;border-radius:0;background:none;color:#fff;font-size:17px;text-align:left}.acts .when u{white-space:nowrap;text-underline-offset:4px;margin-left:10px}
-/* sports along the top, venues along the bottom */
+/* cities along the top; each opens a list of what you can see there and where */
 .top{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:6px;padding:14px clamp(10px,3.3vw,48px) 40px;background:linear-gradient(#0009,#0000);pointer-events:none}.top>*{pointer-events:auto}
-.top button,.stops button{border:0;border-radius:0;background:none;color:#fff;padding:0 12px;font-size:17px;font-weight:500}
-.top [aria-pressed=true],.stops [aria-current]{font-weight:700;box-shadow:inset 0 -3px #fff}
+.top button,.step{border:0;border-radius:0;background:none;color:#fff;padding:0 12px;font-size:17px;font-weight:500}
+.top [aria-current]{font-weight:700;box-shadow:inset 0 -3px #fff}
 .top .info{margin-left:auto}
-.stops{position:absolute;z-index:2;left:clamp(8px,3.2vw,48px);right:clamp(8px,3.2vw,48px);bottom:22px;display:flex;gap:6px}
-.stops .step{margin-left:auto;width:48px;padding:0;font-size:26px;border-radius:50%;background:#fff3}.stops .step+.step{margin-left:4px}.stops .step:hover{background:#fff6}.stops .step[disabled]{opacity:.35;cursor:default}
+.city{position:relative}
+.menu{position:absolute;left:0;top:100%;padding-top:10px;width:430px;opacity:0;visibility:hidden;transition:opacity .16s,visibility .16s}
+.city.open .menu{opacity:1;visibility:visible}
+.menu>div{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px #0006}
+#home .rows button{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:baseline;width:100%;min-height:52px;padding:12px 20px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:#fff;color:var(--ink);text-align:left;font-size:17px;font-weight:600;line-height:1.25}
+#home .rows button:first-child{border-top:0}#home .rows b{font-weight:400;color:var(--dim)}
+#home .menu .rows button:hover,#home .rows button:focus-visible{background:var(--c);color:#fff}#home .menu .rows button:hover b,#home .rows button:focus-visible b{color:#fff}
+#home .rows [aria-current]{box-shadow:inset 5px 0 var(--c)}#home .rows button:focus-visible{outline-offset:-5px}
+.sheet .rows{margin:0 -24px}#home .sheet .rows button{padding:14px 24px;min-height:58px}
+/* a look at the arena under the pointer, laid over the current one */
+.peek{position:absolute;inset:0;z-index:1;animation:peek .22s;pointer-events:none}@keyframes peek{from{opacity:0}}
+.stops{position:absolute;z-index:2;right:clamp(16px,3.3vw,48px);bottom:26px;display:flex;gap:6px}
+.step{width:48px;padding:0;font-size:26px;border-radius:50%;background:#fff3}.step:hover{background:#fff6}.step[disabled]{opacity:.35;cursor:default}
 #home :focus-visible{outline-color:#fff}
 .sheet{width:min(560px,100%);max-width:none;max-height:min(76vh,680px);margin:auto auto 0;padding:22px 24px 26px;border:0;border-radius:14px 14px 0 0;background:#fff;color:var(--ink);overflow:auto}
 .sheet::backdrop{background:#0008}.sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.sheet h3{margin:0;font-size:30px;font-weight:700;font-stretch:72%}
@@ -51,7 +62,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 #home.opening .text,#home.opening .top,#home.opening .stops{opacity:0;transition:opacity .25s}
 .wait{position:absolute;z-index:3;left:20px;right:20px;bottom:40px;text-align:center;font-size:19px;font-weight:600;text-wrap:balance}
 #home.gone{opacity:0;pointer-events:none}
-@media(max-width:760px){.top{justify-content:space-between;gap:0;padding:8px 6px 34px}.top button{font-size:16px;padding:0 9px}.text{bottom:84px}.text h2{font-size:clamp(56px,17.5vw,84px);margin-bottom:18px}.acts .go{width:100%}.stops{bottom:14px;justify-content:space-between}.stops .step{display:none}}
+@media(max-width:760px){.top{gap:0;padding:8px 8px 34px}.top button{font-size:17px;padding:0 12px}.menu{display:none}.text{bottom:34px}.text h2{font-size:clamp(56px,17.5vw,84px);margin-bottom:18px}.acts .go{width:100%}.stops{display:none}}
 #buy{background:var(--go);border-color:var(--go)!important;color:#fff!important}#buy:not([hidden])+#photo{margin-top:6px}
 </style>
 <main id="home" class="msg"><h1>Loading Seatview</h1></main>
@@ -637,31 +648,43 @@ const rows=(k,v)=>`<div class="dates">${coming(k,v).map(e=>`<button type="button
 const clock12=e=>e.time?when(e,1).split(', ').pop():'Time to come';
 const pull=(u,f)=>fetch(u).then(q=>q.ok?q.json():null).then(d=>{if(!d||!Array.isArray(d.events))return;f(d);news.events=news.events.concat(d.events.filter(e=>VEN[e.v]&&EV[e.k])).sort((a,b)=>(a.date+(a.time||''))<(b.date+(b.time||''))?-1:1);if(mode==='home'&&$('home').className==='')$('home').querySelectorAll('.slide').forEach(nextUp)}).catch(()=>{});
 pull(FEED,d=>news.updated=d.updated);pull('schedule.json',d=>news.checked=d.checked);
-/* the start screen: one full-screen venue at a time. Sports along the top, swipe or step between venues */
+/* the start screen: one full-screen venue at a time. Cities along the top open a list of sports and arenas; swiping keeps the sport */
 let sport='hockey',spot='scotia';
-const shape=()=>innerWidth/innerHeight<.9?'p':'w',at=()=>EV[sport].at,short=v=>at().filter(x=>VEN[x].city===VEN[v].city).length>1?VEN[v].name.split(' ')[0]:VEN[v].city;
+const shape=()=>innerWidth/innerHeight<.9?'p':'w',at=()=>EV[sport].at,CITY=['Toronto','Ottawa','Montreal'],SPORTS=['hockey','soccer','football','concert'],label=k=>k==='concert'?'Concerts':EV[k].tab;
+const choices=c=>`<div class="rows">${SPORTS.flatMap(k=>EV[k].at.filter(v=>VEN[v].city===c).map(v=>`<button type="button" style="--c:${TINT[v]}" data-k="${k}" data-v="${v}"${k===sport&&v===spot?' aria-current="true"':''}><b>${label(k)}</b>${VEN[v].name}</button>`)).join('')}</div>`;
+const words=(k,v)=>`<small>${label(k)} in ${VEN[v].city}</small><h2>${VEN[v].name}</h2>`;
 const nextUp=el=>{const L=coming(sport,el.dataset.v),e=L[0],w=el.querySelector('.when');w.hidden=!e;if(e)w.innerHTML=`Next: ${esc(e.name.replace(/^.* vs\. /,'vs. ').replace(' (preseason)',''))}, ${when(e)}<u>${L.length>1?`All ${L.length} dates`:'See date'}</u>`};
-function home(){mode='home';pick=null;const H=$('home');H.className='';H.hidden=false;['back','bDay','fnd'].forEach(i=>$(i).hidden=true);tip();
- H.innerHTML=`<nav class="top" aria-label="Sport">${['hockey','soccer','football','concert'].map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===sport}">${k==='concert'?'Concerts':EV[k].tab}</button>`).join('')}<button type="button" class="info" data-info="1">About</button></nav>
-<div class="reel" tabindex="-1">${at().map(v=>`<section class="slide" data-v="${v}" aria-label="${VEN[v].name}"><img src="loops/${shape()}/${v}-${sport}.jpg" alt=""><div class="text"><small>${VEN[v].city}</small><h2>${VEN[v].name}</h2><div class="acts"><button type="button" class="go" data-go="1">Choose a seat</button><button type="button" class="when" data-all="1" hidden></button></div></div></section>`).join('')}</div>
-<nav class="stops" aria-label="Venue">${at().map(v=>`<button type="button" data-to="${v}">${short(v)}</button>`).join('')}<button type="button" class="step" data-by="-1" aria-label="Previous venue">‹</button><button type="button" class="step" data-by="1" aria-label="Next venue">›</button></nav><dialog class="sheet"></dialog>`;
- const reel=H.querySelector('.reel');H.querySelectorAll('.slide').forEach(nextUp);reel.scrollLeft=at().indexOf(spot)*reel.clientWidth;settle();let q=0;reel.onscroll=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(settle)};hash('home');save()}
+function home(){mode='home';pick=null;const H=$('home');delete H.dataset.at;H.className='';H.hidden=false;['back','bDay','fnd'].forEach(i=>$(i).hidden=true);tip();
+ H.innerHTML=`<nav class="top" aria-label="City">${CITY.map(c=>`<div class="city" data-c="${c}"><button type="button" data-city="${c}" aria-haspopup="true" aria-expanded="false">${c}</button><div class="menu"><div>${choices(c)}</div></div></div>`).join('')}<button type="button" class="info" data-info="1">About</button></nav>
+<div class="reel" tabindex="-1">${at().map(v=>`<section class="slide" data-v="${v}" aria-label="${VEN[v].name}"><img src="loops/${shape()}/${v}-${sport}.jpg" alt=""><div class="text">${words(sport,v)}<div class="acts"><button type="button" class="go" data-go="1">Choose a seat</button><button type="button" class="when" data-all="1" hidden></button></div></div></section>`).join('')}</div>
+<nav class="stops" aria-label="Venue"><button type="button" class="step" data-by="-1" aria-label="Previous venue">‹</button><button type="button" class="step" data-by="1" aria-label="Next venue">›</button></nav><dialog class="sheet"></dialog>`;
+ menus(H);const reel=H.querySelector('.reel');H.querySelectorAll('.slide').forEach(nextUp);reel.scrollLeft=at().indexOf(spot)*reel.clientWidth;settle();let q=0;reel.onscroll=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(settle)};hash('home');save()}
 /* whichever venue is mostly on screen is the current one */
 function settle(now){const H=$('home'),reel=H.querySelector('.reel');if(!reel||H.className)return;const v=at()[Math.max(0,Math.min(at().length-1,Math.round(reel.scrollLeft/Math.max(1,reel.clientWidth))))];if(v===spot&&H.dataset.at===v+sport&&H.querySelector('[aria-current]'))return;spot=v;H.dataset.at=v+sport;document.documentElement.style.setProperty('--go',TINT[v]);
- H.querySelectorAll('.stops [data-to]').forEach(b=>b.dataset.to===v?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));H.querySelectorAll('.step').forEach(b=>b.disabled=!at()[at().indexOf(v)+ +b.dataset.by]);
+ const mark=(b,on)=>on?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current');H.querySelectorAll('[data-city]').forEach(b=>mark(b,b.dataset.city===VEN[v].city));H.querySelectorAll('.rows [data-v]').forEach(b=>mark(b,b.dataset.v===v&&b.dataset.k===sport));H.querySelectorAll('.step').forEach(b=>b.disabled=!at()[at().indexOf(v)+ +b.dataset.by]);
  H.querySelectorAll('.slide').forEach(el=>{const here=el.dataset.v===v;el.inert=!here;let m=el.querySelector('video');if(here&&!m&&!calm&&CLIPS){m=document.createElement('video');Object.assign(m,{muted:true,loop:true,playsInline:true,src:`loops/${shape()}/${v}-${sport}.mp4`});m.setAttribute('muted','');m.setAttribute('playsinline','');m.style.opacity=0;m.onplaying=()=>m.style.opacity=1;el.querySelector('img').after(m)}if(m)here?m.play().catch(()=>{}):m.pause()})}
 const CLIPS=true;
 const slideTo=v=>{const r=$('home').querySelector('.reel'),i=at().indexOf(v);if(r&&i>=0)r.scrollTo({left:i*r.clientWidth,behavior:calm?'auto':'smooth'})};
+/* city menus: they open under a mouse, by keyboard, or as a sheet on small or touch screens */
+const wide=()=>innerWidth>760&&matchMedia('(hover:hover)').matches;
+const shut=open=>$('home').querySelectorAll('.city').forEach(c=>{const on=c.dataset.c===open;c.classList.toggle('open',on);c.firstChild.setAttribute('aria-expanded',on)});
+const peek=(k,v)=>{const H=$('home'),old=H.querySelector('.peek');if(old&&k&&old.dataset.id===v+k)return;if(k&&!(k===sport&&v===spot)){const p=document.createElement('div');p.className='peek slide';p.dataset.id=v+k;p.setAttribute('aria-hidden','true');p.innerHTML=`<img src="loops/${shape()}/${v}-${k}.jpg" alt=""><div class="text">${words(k,v)}<div class="acts" style="height:54px"></div></div>`;H.querySelector('.reel').after(p);if(old)setTimeout(()=>old.remove(),220)}else if(old)old.remove()};
+function menus(H){let late=0;const show=b=>{const q=b&&b.closest('.rows button');q?peek(q.dataset.k,q.dataset.v):peek()};
+ H.querySelectorAll('.city').forEach(c=>{c.onpointerenter=e=>{if(e.pointerType!=='mouse'||!wide())return;clearTimeout(late);if(!c.classList.contains('open'))peek();shut(c.dataset.c)};
+  c.onpointerleave=e=>{if(e.pointerType==='mouse')late=setTimeout(()=>{if(!H.className){shut();peek()}},220)};c.onpointerover=e=>{if(e.pointerType==='mouse'&&wide())show(e.target)};
+  c.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))show(e.target)});c.addEventListener('focusout',e=>{if(!c.contains(e.relatedTarget)&&!c.matches(':hover')){c.classList.remove('open');c.firstChild.setAttribute('aria-expanded','false');peek()}});
+  c.onkeydown=e=>{const L=[...c.querySelectorAll('.rows button')],i=L.indexOf(document.activeElement),d={ArrowDown:1,ArrowUp:-1}[e.key];if(e.key==='Escape'&&c.classList.contains('open')){shut();peek();c.firstChild.focus();e.stopPropagation()}else if(d&&wide()){e.preventDefault();shut(c.dataset.c);const go=()=>L[(i+d+L.length)%L.length].focus();i<0&&d<0?L[L.length-1].focus():go()}}})}
 const popup=(t,h)=>{const d=$('home').querySelector('.sheet');d.innerHTML=`<header><h3>${t}</h3><button type="button" data-close="1">Close</button></header>${h}`;d.showModal();d.scrollTop=0};
 /* open a venue: the words fade, the seats are built behind the picture, then the picture fades */
 function enter(k,v,then){const H=$('home');if(H.className==='opening')return;const keep=pick;if(H.hidden||!H.querySelector('.reel')||k!==sport||v!==spot){sport=k;spot=v;home()}pick=keep;const d=H.querySelector('.sheet');if(d.open)d.close();H.className='opening';const m=document.createElement('p');m.className='wait';m.textContent='Setting out the seats at '+VEN[v].name;H.append(m);
  setTimeout(()=>{try{change(k,v);then&&then();H.hidden=false;H.className='opening gone';setTimeout(()=>{H.hidden=true;H.innerHTML=''},420)}catch(e){console.error(e);fail('Something went wrong while building the venue: '+e.message)}},calm?60:320)}
 $('home').onclick=e=>{const H=$('home');if(e.target.matches('.sheet'))return e.target.close();const b=e.target.closest('button');if(!b||H.className)return;const D=b.dataset;
- if(D.e){pick=news.events[+D.e];enter(pick.k,pick.v)}else if(D.go){pick=coming(sport,spot)[0]||null;enter(sport,spot)}else if(D.to)slideTo(D.to);else if(D.by)slideTo(at()[at().indexOf(spot)+ +D.by]);else if(D.close)b.closest('dialog').close();
+ if(D.e){pick=news.events[+D.e];enter(pick.k,pick.v)}else if(D.go){pick=coming(sport,spot)[0]||null;enter(sport,spot)}else if(D.by)slideTo(at()[at().indexOf(spot)+ +D.by]);else if(D.close)b.closest('dialog').close();
  else if(D.all)popup(VEN[spot].name,rows(sport,spot)+`<p>${sport==='hockey'?`Dates from the NHL${news.updated?', updated '+long(news.updated):''}.`:`${sport==='concert'?'Only a few big shows are listed. ':''}Dates checked ${long((news.checked||today())+'T12:00')}.`}</p>`);
  else if(D.info)popup('About Seatview','<p>See the view from your seat before you buy, at eight venues in Toronto, Ottawa and Montreal.</p><p>This is an unofficial demo, not affiliated with any venue. Views are approximate, prices are rough averages in Canadian dollars, and which seats are free is made up. Check real prices with the ticket seller.</p>');
- else if(D.k&&D.k!==sport){const c=VEN[spot].city;sport=D.k;if(!at().includes(spot))spot=at().find(v=>VEN[v].city===c)||at()[0];home();H.querySelector(`[data-k="${D.k}"]`).focus({preventScroll:true})}};
-addEventListener('keydown',e=>{if(mode!=='home'||$('home').className||$('home').querySelector('dialog[open]'))return;const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){const v=at()[at().indexOf(spot)+n];if(v)slideTo(v);e.preventDefault()}});
+ else if(D.city){if(wide())shut(D.city);else popup(D.city,choices(D.city))}
+ else if(D.k){const same=D.k===sport&&D.v===spot;sport=D.k;spot=D.v;if(same){shut();peek();const d=H.querySelector('.sheet');if(d.open)d.close()}else home();const t=H.querySelector(`[data-city="${VEN[spot].city}"]`);t.focus({preventScroll:true})}};
+addEventListener('keydown',e=>{if(mode!=='home'||$('home').className||$('home').querySelector('dialog[open],.city.open'))return;const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){const v=at()[at().indexOf(spot)+n];if(v)slideTo(v);e.preventDefault()}});
 let turned=shape();addEventListener('resize',()=>{if(mode!=='home'||$('home').className)return;if(shape()!==turned){turned=shape();home()}else{const r=$('home').querySelector('.reel');if(r)r.scrollLeft=at().indexOf(spot)*r.clientWidth}});
 const hash=h=>{try{if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}catch(e){}};
 const sections=()=>{const grp=(l,f)=>{const a=blocks.filter(f);return a.length?`<optgroup label="${l}">${a.map(b=>`<option value="${b.id}">${b.name}</option>`).join('')}</optgroup>`:''};

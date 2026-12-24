@@ -4,7 +4,7 @@ See the view from your seat, in 3D, at the big venues in Toronto, Ottawa and Mon
 
 **Live site:** https://zorze23.github.io/seatview/
 
-Pick a sport and a venue, tap a section, then tap a seat and look around.
+Pick a city, then a sport and its venue, tap a section, then tap a seat and look around.
 
 Venues: Scotiabank Arena, BMO Field, Rogers Centre, Canadian Tire Centre, TD Place Stadium, Bell Centre, Stade Saputo and Molson Stadium.
 
