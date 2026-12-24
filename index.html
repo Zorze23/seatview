@@ -638,7 +638,7 @@ function results(){found=search();$('fOut').innerHTML=found.length?found.map((h,
 /* ---------- screens ---------- */
 /* the colour each venue brings to the start screen and to the buttons inside it */
 const TINT={scotia:'#1c4ca8',ctc:'#741b2b',bell:'#b3182b',bmo:'#c01f2e',tdplace:'#1d1f22',saputo:'#1a57b8',molson:'#17356f',rogers:'#0b6bb5'};
-/* upcoming events: hockey comes from a daily file (.github/workflows/events.yml), the rest from schedule.json, which is kept by hand. */
+/* upcoming events: hockey comes from a daily file (.github/workflows/events.yml), the rest from schedule.json, refreshed weekly and checked by scripts/check-schedule.mjs. */
 const FEED='https://raw.githubusercontent.com/Zorze23/seatview/data/events.json';let news={events:[]},pick=null,allEv=false;
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),two=n=>String(n).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())};
 const safe=u=>{try{const q=new URL(u);return q.protocol==='https:'?q.href:''}catch(e){return''}};
@@ -681,7 +681,7 @@ function enter(k,v,then){const H=$('home');if(H.className==='opening')return;con
  setTimeout(()=>{try{change(k,v);then&&then();H.hidden=false;H.className='opening gone';setTimeout(()=>{H.hidden=true;H.innerHTML=''},420)}catch(e){console.error(e);fail('Something went wrong while building the venue: '+e.message)}},calm?60:320)}
 $('home').onclick=e=>{const H=$('home');if(e.target.matches('.sheet'))return e.target.close();const b=e.target.closest('button');if(!b||H.className)return;const D=b.dataset;
  if(D.e){pick=news.events[+D.e];enter(pick.k,pick.v)}else if(D.go){pick=coming(sport,spot)[0]||null;enter(sport,spot)}else if(D.by)slideTo(at()[at().indexOf(spot)+ +D.by]);else if(D.close)b.closest('dialog').close();
- else if(D.all)popup(VEN[spot].name,rows(sport,spot)+`<p>${sport==='hockey'?`Dates from the NHL${news.updated?', updated '+long(news.updated):''}.`:`${sport==='concert'?'Only a few big shows are listed. ':''}Dates checked ${long((news.checked||today())+'T12:00')}.`}</p>`);
+ else if(D.all)popup(VEN[spot].name,rows(sport,spot)+`<p>${sport==='hockey'?`Dates from the NHL${news.updated?', updated '+long(news.updated):''}.`:`${sport==='concert'?'Big shows on sale now. ':''}Dates checked ${long((news.checked||today())+'T12:00')}.`}</p>`);
  else if(D.info)popup('About SeatView','<p>See the view from your seat before you buy, at eight venues in Toronto, Ottawa and Montreal.</p><p>This is an unofficial demo, not affiliated with any venue. Views are approximate, prices are rough averages in Canadian dollars, and which seats are free is made up. Check real prices with the ticket seller.</p>');
  else if(D.city){if(wide())shut(D.city);else popup(D.city,choices(D.city))}
  else if(D.k){const same=D.k===sport&&D.v===spot;sport=D.k;spot=D.v;if(same){shut();peek();const d=H.querySelector('.sheet');if(d.open)d.close()}else home();const t=H.querySelector(`[data-city="${VEN[spot].city}"]`);t.focus({preventScroll:true})}};
@@ -699,7 +699,7 @@ function ui(){const S=mode==='seat',A=mode==='all',h=S&&!seen.seat?'Drag to look
  $('ttl').textContent=S?'':A?E.name:blk.name;$('sub').textContent=S?'':A?pick?pick.name.replace(/^.* vs\. /,'vs. ').replace(' (preseason)','')+', '+when(pick):'Tap a section':blk.shut?'Closed for construction in 2026.':`Tap a seat. Grey ones are taken. From ${money(blk.price)}.`;
  if(S){const e=eye(seat),f=E.focus,b=seat.b,g=grp||[seat],ph=b.g0!==undefined&&!E.own;$('sNm').textContent=b.name;$('sRow').textContent=`Row ${lab(seat)}, ${nums(g)}. ${Math.round(Math.hypot(e[0]-f[0],e[1]-f[1],e[2]-f[2]))} m to ${E.spot}.`;
   $('sPr').textContent=seat.free?money(pr(seat)*g.length):'Taken';$('sNote').textContent=seat.free?g.length>1?`typical price for ${g.length}`:'typical price':'view only';
-  const buy=(pick&&safe(pick.url))||'https://www.ticketmaster.ca/search?q='+encodeURIComponent(E.name);{$('buy').hidden=false;$('buy').href=buy;$('buy').textContent=/ticketmaster/.test(buy)?'Real prices on Ticketmaster':'Tickets and real prices'}
+  const buy=(pick&&safe(pick.url))||'https://www.ticketmaster.ca/search?q='+encodeURIComponent(E.name);{$('buy').hidden=false;$('buy').href=buy;$('buy').textContent=/ticketmaster/.test(buy)?'Real prices on Ticketmaster':'Ticket info'}
   $('photo').href='https://aviewfrommyseat.com/venue/'+E.pv+'/'+(ph?b.no+'/':'');$('photo').textContent=ph?`See real photos from ${b.no}`:'See real photos of this venue'}
  save()}
 const save=()=>{const h=window.claude&&window.claude.hot;h&&h.snapshot&&h.snapshot(()=>({ev,ve,day,mode,no:blk&&blk.no,row:seat&&seat.row,num:seat&&seat.num}))};

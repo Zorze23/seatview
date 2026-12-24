@@ -17,7 +17,7 @@ To run it locally, start `python3 -m http.server` in this folder and open http:/
 ## Upcoming events
 
 - **Hockey** updates itself. `.github/workflows/events.yml` runs once a day, reads the Leafs, Senators and Canadiens home schedules from the NHL's public web feed (`scripts/fetch-events.mjs`) and saves them on the `data` branch, which the site loads. No key is needed. The feed is undocumented, so it could change.
-- **Soccer, football and concerts** are in `schedule.json`, checked by hand against team, venue and ticket pages on December 23, 2026. Atlético Ottawa isn't in it, because no 2027 schedule was found. The concert list is only a few big shows. Past dates hide themselves.
+- **Soccer, football and concerts** are in `schedule.json`. A weekly scheduled task looks them up on official team, venue and ticket pages, adds direct ticket links where they exist, and runs `node scripts/check-schedule.mjs` before saving. Some games aren't on sale yet, so they link to the team's ticket page. Atlético Ottawa isn't in it, because no 2027 schedule was found. Past dates hide themselves.
 
 ## Prices
 
