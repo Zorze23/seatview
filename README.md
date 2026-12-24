@@ -1,4 +1,4 @@
-# Seatview
+# SeatView
 
 See the view from your seat, in 3D, at the big venues in Toronto, Ottawa and Montreal.
 

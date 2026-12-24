@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Seatview Toronto Ottawa Montreal</title>
+<title>SeatView Toronto Ottawa Montreal</title>
 <meta name="description" content="An unofficial 3D view-from-my-seat app for the big Toronto, Ottawa and Montreal venues: Scotiabank Arena, BMO Field, Rogers Centre, Canadian Tire Centre, TD Place, Bell Centre, Stade Saputo and Molson Stadium. Pick a venue, tap a section, tap a seat and look around from it. Hockey, soccer, football and concerts, with a simple search by budget and group size.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
@@ -66,7 +66,7 @@ button{cursor:pointer}button:hover,select:hover{border-color:#14181c70}
 @media(max-width:760px){.top{gap:0;padding:8px 8px 34px}.top button{font-size:17px;padding:0 12px}.text{bottom:34px}.text h2{font-size:clamp(56px,17.5vw,84px);margin-bottom:18px}.acts .go{width:100%}.stops{display:none}}
 #buy{background:var(--go);border-color:var(--go)!important;color:#fff!important}#buy:not([hidden])+#photo{margin-top:6px}
 </style>
-<main id="home" class="msg"><h1>Loading Seatview</h1></main>
+<main id="home" class="msg"><h1>Loading SeatView</h1></main>
 <style>
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #gl.pick{cursor:pointer}#gl.drag{cursor:grabbing}
@@ -682,7 +682,7 @@ function enter(k,v,then){const H=$('home');if(H.className==='opening')return;con
 $('home').onclick=e=>{const H=$('home');if(e.target.matches('.sheet'))return e.target.close();const b=e.target.closest('button');if(!b||H.className)return;const D=b.dataset;
  if(D.e){pick=news.events[+D.e];enter(pick.k,pick.v)}else if(D.go){pick=coming(sport,spot)[0]||null;enter(sport,spot)}else if(D.by)slideTo(at()[at().indexOf(spot)+ +D.by]);else if(D.close)b.closest('dialog').close();
  else if(D.all)popup(VEN[spot].name,rows(sport,spot)+`<p>${sport==='hockey'?`Dates from the NHL${news.updated?', updated '+long(news.updated):''}.`:`${sport==='concert'?'Only a few big shows are listed. ':''}Dates checked ${long((news.checked||today())+'T12:00')}.`}</p>`);
- else if(D.info)popup('About Seatview','<p>See the view from your seat before you buy, at eight venues in Toronto, Ottawa and Montreal.</p><p>This is an unofficial demo, not affiliated with any venue. Views are approximate, prices are rough averages in Canadian dollars, and which seats are free is made up. Check real prices with the ticket seller.</p>');
+ else if(D.info)popup('About SeatView','<p>See the view from your seat before you buy, at eight venues in Toronto, Ottawa and Montreal.</p><p>This is an unofficial demo, not affiliated with any venue. Views are approximate, prices are rough averages in Canadian dollars, and which seats are free is made up. Check real prices with the ticket seller.</p>');
  else if(D.city){if(wide())shut(D.city);else popup(D.city,choices(D.city))}
  else if(D.k){const same=D.k===sport&&D.v===spot;sport=D.k;spot=D.v;if(same){shut();peek();const d=H.querySelector('.sheet');if(d.open)d.close()}else home();const t=H.querySelector(`[data-city="${VEN[spot].city}"]`);t.focus({preventScroll:true})}};
 addEventListener('keydown',e=>{if(mode!=='home'||$('home').className||$('home').querySelector('dialog[open],.city.open'))return;const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){const v=at()[at().indexOf(spot)+n];if(v)slideTo(v);e.preventDefault()}});
